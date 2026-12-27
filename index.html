@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polizia di Montebruno - Indagini</title>
+<style>
+:root{--blu:#1b3a6b;--carta:#f4f1ea;--scuro:#13161c;--ok:#1f7a4d;--no:#9b2c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--scuro);color:#e8e5de;font:16px/1.5 "Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+header{background:var(--blu);margin:-18px -16px 18px;padding:18px 16px;border-bottom:4px solid #0e2347}
+header h1{margin:0;font-size:19px;letter-spacing:.5px;text-transform:uppercase}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+.card{background:var(--carta);color:#1a1a1a;border-radius:6px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.card h2{margin:0 0 6px;font-size:17px;color:var(--blu)}
+.q{font-weight:700;margin:10px 0 14px}
+.row{display:flex;gap:8px;align-items:center;margin:7px 0;flex-wrap:wrap}
+.row label{flex:1 1 150px;font-size:15px}
+select,input[type=text]{padding:8px;border:1px solid #b9b2a4;border-radius:4px;background:#fff;font-size:15px;min-width:150px;flex:1 1 180px}
+button{background:var(--blu);color:#fff;border:0;border-radius:4px;padding:11px 16px;font-size:15px;cursor:pointer}
+button.ghost{background:#7a7467}
+.esito{margin-top:12px;padding:11px;border-radius:4px;font-size:15px;display:none}
+.esito.si{background:#dcf0e4;border-left:5px solid var(--ok)}
+.esito.no{background:#f6e0e0;border-left:5px solid var(--no)}
+.aiuto{background:#efe7cf;border-left:5px solid #b58a2b;padding:10px;margin-top:10px;font-size:14px;display:none}
+.media{background:#222;border-radius:6px;padding:12px;margin:12px 0}
+.media b{display:block;font-size:14px;margin-bottom:6px;color:#e8e5de}
+audio,video{width:100%}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.nav a{background:#2a3140;color:#cfd6e4;padding:7px 11px;border-radius:999px;text-decoration:none;font-size:13px}
+.nav a.bloccata{opacity:.35}
+.tappa{display:none}
+.tappa.on{display:block}
+.codice{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.codice input{width:56px;height:64px;text-align:center;font-size:27px;flex:0 0 auto;min-width:0}
+.nota{font-size:13px;opacity:.75;margin-top:16px;text-align:center}
+.apri{background:#1f7a4d;font-weight:700;margin-left:6px}
+.urgente{background:#5c1414;color:#ffd9d9;border-left:5px solid #c23b3b;padding:11px;border-radius:4px;margin:10px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Polizia di Montebruno</h1>
+  <p>Commissariato di via Trento 4 - Commissario Ulisse Ferraro</p>
+</header>
+
+<div class="nav" id="nav"></div>
+
+<section class="tappa on" id="t0">
+  <div class="card">
+    <h2>Prima domanda</h2>
+    <div class="media"><b>Messaggio del commissario</b><audio controls src="audio/01-prologo.mp3"></audio></div>
+    <div class="media"><b>La diretta al time out, ore 16:52</b><video controls src="video/v1-timeout.mp4"></video></div>
+    <p class="q">Da quale bottiglia ha bevuto Samuele Dore?</p>
+    <div id="g0"></div>
+    <div class="row"><button onclick="verifica(0)">Invia alla polizia</button><button class="ghost" onclick="aiuto(0)">Chiedi un suggerimento</button></div>
+    <div class="esito" id="e0"></div>
+    <div class="aiuto" id="a0"></div>
+  </div>
+</section>
+
+<section class="tappa" id="t1">
+  <div class="card">
+    <h2>Seconda domanda</h2>
+    <p class="q">Chi voleva morto Nicola Avesani? Attenzione: a qualcuno non corrisponde nessun movente.</p>
+    <div id="g1"></div>
+    <div class="row"><button onclick="verifica(1)">Invia alla polizia</button><button class="ghost" onclick="aiuto(1)">Chiedi un suggerimento</button></div>
+    <div class="esito" id="e1"></div>
+    <div class="aiuto" id="a1"></div>
+  </div>
+</section>
+
+<section class="tappa" id="t2">
+  <div class="card">
+    <h2>Terza domanda</h2>
+    <div class="media"><b>Interrogatorio di Gigi Tavella</b><audio controls src="audio/04-gigi.mp3"></audio></div>
+    <div class="media"><b>Telefonata anonima al commissariato</b><audio controls src="audio/02-anonima.mp3"></audio></div>
+    <p class="q">In quale mezz'ora e stata avvelenata la bottiglia, e quali tre persone potevano farlo?</p>
+    <div id="g2"></div>
+    <div class="row"><button onclick="verifica(2)">Invia alla polizia</button><button class="ghost" onclick="aiuto(2)">Chiedi un suggerimento</button></div>
+    <div class="esito" id="e2"></div>
+    <div class="aiuto" id="a2"></div>
+  </div>
+</section>
+
+<section class="tappa" id="t3">
+  <div class="card">
+    <h2>Quarta domanda</h2>
+    <div class="media"><b>Deposizione di Vanessa Avesani</b><audio controls src="audio/03-vanessa.mp3"></audio></div>
+    <p class="q">Qual e la combinazione della cassetta dei farmaci?</p>
+    <div class="codice">
+      <input type="text" inputmode="numeric" maxlength="1" id="c0">
+      <input type="text" inputmode="numeric" maxlength="1" id="c1">
+      <input type="text" inputmode="numeric" maxlength="1" id="c2">
+      <input type="text" inputmode="numeric" maxlength="1" id="c3">
+    </div>
+    <div class="row"><button onclick="verifica(3)">Apri la cassetta</button><button class="ghost" onclick="aiuto(3)">Chiedi un suggerimento</button></div>
+    <div class="esito" id="e3"></div>
+    <div class="aiuto" id="a3"></div>
+  </div>
+</section>
+
+<section class="tappa" id="t4">
+  <div class="card">
+    <h2>Ultima domanda</h2>
+    <div class="urgente">Sono le 19:40. La cena di premiazione comincia alle 21:00. Il commissario aspetta due risposte, non una.</div>
+    <div class="media"><b>Undici secondi della seconda telecamera, ore 15:25</b><video controls src="video/v2-corridoio.mp4"></video></div>
+    <p class="q">Chi e stato, e cosa sta per succedere stasera?</p>
+    <div id="g4"></div>
+    <div class="row"><button onclick="verifica(4)">Chiudo il caso</button><button class="ghost" onclick="aiuto(4)">Chiedi un suggerimento</button></div>
+    <div class="esito" id="e4"></div>
+    <div class="aiuto" id="a4"></div>
+    <div class="media" id="finaleOk" style="display:none"><b>Verbale del 30 dicembre</b><audio controls src="audio/05-finale.mp3"></audio></div>
+    <div class="media" id="finaleKo" style="display:none"><b>Verbale del 31 dicembre</b><audio controls src="audio/05b-finale-mancato.mp3"></audio></div>
+  </div>
+</section>
+
+<p class="nota">Squadra investigativa Holmes &amp; Partner - caso 2714</p>
+</div>
+
+<script>
+var PERSONE=["Emilia Rocchetti","Loredana Pessina","Corrado Avesani","Vanessa Avesani","Gigi Tavella","Mirko Benaglia","Samuele Dore","Petra Lindqvist","Fabio Quarenghi","Nadia Brugnoli"];
+var BOTTIGLIE=["la numero 9, quella di Samuele","la numero 14","la bottiglia senza numero, con le iniziali N.A.","la borraccia dell infermeria"];
+var K=177614;
+function H(s){var v=5381,i;for(i=0;i<s.length;i++){v=((v*33)^s.charCodeAt(i))>>>0}return v}
+var HSOL1={"560250073":923085560,"3914856776":3632621268,"2516920836":948073855,"2060605087":1073896047,"2873469634":2314451080,"1531538332":3634862200,"3134906527":598507229,"4203162545":1014166471,"2082367036":639995977,"2341243648":707255749};
+var HBOTT=719955347, HFASCIA=1088430210, HSENZA=[560250073,2060605087,3914856776], HNOME=560250073, HSTASERA=4092201378, HCOD=2085912229;
+var MOVENTI=["rischiava la galera per centoventimila euro","restava con i debiti del marito e senza niente","perdeva la panchina a fine stagione","era ricattata con una firma che poteva toglierle la professione","perdeva il lavoro a tre anni dalla pensione","era stato venduto a un altra squadra senza saperlo","aveva una promessa scritta che valeva solo da vivo","si vedeva sfumare l acquisto della societa","cercava da nove mesi la verita su suo figlio","nessun movente"];
+var FASCE=["tra le 14:00 e le 15:05","tra le 15:10 e le 15:40","tra le 15:40 e le 16:52","durante il time out"];
+var STASERA=["niente, il caso e chiuso","manca un secondo blister e il presidente brindera alla premiazione delle 21","la societa verra commissariata lunedi","il consiglio del 30 dicembre verra annullato"];
+var AIUTI=[
+ ["Contate le bottiglie sullo schema. Sono tredici, e i giocatori sono dodici.","Cercate il numero di maglia di Samuele sul tabellino, poi cercate quella bottiglia nell inventario dello spogliatoio.","Sulla bottiglia che aveva in mano ci sono le impronte di un uomo che non e sceso in campo."],
+ ["Nove documenti puntano a una persona sola. Uno parla del morto, non del bersaglio.","La lettera federale riguarda Samuele, e Samuele non voleva uccidere nessuno.","Due donne hanno a che fare con i soldi: una li ha presi alla societa, l altra li deve alla banca."],
+ ["La bottiglia e sul carrello dalle 15:10, e prima di quell ora era in mano a una persona sola, in magazzino.","Sette persone su dieci sono riprese da qualcosa: una telecamera, un microfono, un badge. Cercate chi non compare.","Non cercate un nome solo. Il commissario vi ha chiesto quante persone potevano farlo."],
+ ["Il biglietto dice ultima cifra di ognuno: non vi servono i numeri interi.","L anno di fondazione e stampato sulla locandina del torneo, sotto il nome del Memorial.","Il posto in panchina del presidente e segnato sullo schema del carrello, quello della prima busta."],
+ ["Contate i blister con Vanessa. Uno e finito nella bottiglia. L altro dove e?","Nella cassetta c e il programma della serata con una riga segnata in giallo. Perche la scientifica lo ha messo tra le prove?","Delle tre donne senza alibi, una ha la chiave della sala dirigenti e indossa la giacca della societa, non il camice."]
+];
+var BUSTE=["la busta GIALLA","la busta BIANCA","la busta GRIGIA","la CASSETTA DEI FARMACI",""];
+var contaAiuti=[0,0,0,0,0];
+var sbloccate=0;
+
+function sel(id,opz){var s='<select id="'+id+'"><option value="">...</option>';for(var i=0;i<opz.length;i++){s+='<option>'+opz[i]+'</option>'}return s+'</select>'}
+function riga(etichetta,id,opz){return '<div class="row"><label>'+etichetta+'</label>'+sel(id,opz)+'</div>'}
+
+document.getElementById('g0').innerHTML=riga('La bottiglia','s0_0',BOTTIGLIE);
+var h1='';for(var i=0;i<PERSONE.length;i++){h1+=riga(PERSONE[i],'s1_'+i,MOVENTI)}
+document.getElementById('g1').innerHTML=h1;
+var h2=riga('La mezz ora','s2_f',FASCE);
+for(var i=0;i<3;i++){h2+=riga('Persona senza alibi '+(i+1),'s2_'+i,PERSONE)}
+document.getElementById('g2').innerHTML=h2;
+document.getElementById('g4').innerHTML=riga('Il nome','s4_0',PERSONE)+riga('Cosa sta per succedere','s4_1',STASERA);
+
+function disegnaNav(){
+ var nomi=["Prima","Seconda","Terza","Quarta","Finale"],h='';
+ for(var i=0;i<5;i++){h+='<a href="#" class="'+(i>sbloccate?'bloccata':'')+'" onclick="vai('+i+');return false">'+nomi[i]+'</a>'}
+ document.getElementById('nav').innerHTML=h;
+}
+function vai(i){if(i>sbloccate)return;for(var k=0;k<5;k++){document.getElementById('t'+k).className='tappa'+(k===i?' on':'')}window.scrollTo(0,0)}
+function aiuto(t){var n=contaAiuti[t];if(n>=AIUTI[t].length){n=AIUTI[t].length-1}var d=document.getElementById('a'+t);d.style.display='block';d.innerHTML='<b>Suggerimento '+(n+1)+' di 3.</b> '+AIUTI[t][n];contaAiuti[t]=n+1}
+
+function verifica(t){
+ var giuste=0,totale=0,completo=true,v,i;
+ if(t===0){
+  totale=1;v=document.getElementById('s0_0').value;if(!v){completo=false}
+  giuste=(H(v)===HBOTT)?1:0;
+ } else if(t===1){
+  totale=PERSONE.length;
+  for(i=0;i<PERSONE.length;i++){v=document.getElementById('s1_'+i).value;if(!v){completo=false}if(HSOL1[H(PERSONE[i])]===H(PERSONE[i]+"|"+v)){giuste++}}
+ } else if(t===2){
+  totale=4;
+  v=document.getElementById('s2_f').value;if(!v){completo=false}
+  if(H(v)===HFASCIA){giuste++}
+  var scelti=[];
+  for(i=0;i<3;i++){var x=document.getElementById('s2_'+i).value;if(!x){completo=false}scelti.push(x)}
+  for(i=0;i<scelti.length;i++){if(HSENZA.indexOf(H(scelti[i]))>=0){giuste++}}
+ } else if(t===3){
+  var cod='';for(i=0;i<4;i++){cod+=(document.getElementById('c'+i).value||'')}
+  if(cod.length<4){completo=false}
+  totale=1;giuste=(H(cod)===HCOD)?1:0;
+ } else {
+  totale=2;
+  var nome=document.getElementById('s4_0').value,cosa=document.getElementById('s4_1').value;
+  if(!nome||!cosa){completo=false}
+  if(H(nome)===HNOME){giuste++}
+  if(H(cosa)===HSTASERA){giuste++}
+ }
+ var e=document.getElementById('e'+t);e.style.display='block';
+ if(!completo){e.className='esito no';e.innerHTML='Manca qualche risposta. Il commissario vuole il quadro completo.';return}
+ if(t===4){
+  document.getElementById('finaleOk').style.display='none';
+  document.getElementById('finaleKo').style.display='none';
+  if(giuste===2){
+   e.className='esito si';
+   e.innerHTML='<b>Caso chiuso in tempo.</b> '+nome+' e stata fermata nella sala del ristorante, prima del brindisi. Ascoltate il verbale.';
+   document.getElementById('finaleOk').style.display='block';
+  } else if(H(nome)===HNOME){
+   e.className='esito no';
+   e.innerHTML='<b>Il nome e giusto, la seconda risposta no.</b> Prima di sentire come e andata a finire, rileggete cosa avete trovato nella cassetta.';
+  } else {
+   e.className='esito no';
+   e.innerHTML='Non e questa la persona. Il commissario vi chiede di rivedere chi aveva la chiave e chi non ha un alibi.';
+  }
+  return;
+ }
+ if(giuste===totale){
+  e.className='esito si';
+  e.innerHTML='<b>Tutto esatto.</b> Potete aprire '+BUSTE[t]+'.';
+  if(sbloccate<t+1){sbloccate=t+1;disegnaNav()}
+  e.innerHTML+='<button class="apri" onclick="vai('+(t+1)+')">Vai alla domanda dopo</button>';
+ } else {
+  e.className='esito no';
+  if(t===0){e.innerHTML='No. Tornate allo schema del carrello e contate le bottiglie.'}
+  else if(t===3){e.innerHTML='La cassetta non si apre. Rileggete il biglietto del portafoglio: vi serve l ultima cifra di ogni numero.'}
+  else {e.innerHTML='Avete <b>'+giuste+' risposte giuste su '+totale+'</b>. Il commissario non vi dice quali. Provate ancora, o chiedete un suggerimento.'}
+ }
+}
+for(var k=0;k<4;k++){(function(k){var el=document.getElementById('c'+k);el.addEventListener('input',function(){if(el.value&&k<3){document.getElementById('c'+(k+1)).focus()}})})(k)}
+disegnaNav();
+</script>
+</body>
+</html>
