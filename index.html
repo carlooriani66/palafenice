@@ -52,8 +52,9 @@ audio,video{width:100%}
   <div class="card">
     <h2>Prima domanda</h2>
     <div class="media"><b>Messaggio del commissario</b><audio controls src="audio/01-prologo.mp3"></audio></div>
+    <div class="media"><b>Deposizione del fisioterapista</b><audio controls src="audio/06-fisioterapista.mp3"></audio></div>
     <div class="media"><b>La diretta al time out, ore 16:52</b><video controls src="video/v1-timeout.mp4"></video></div>
-    <p class="q">Da quale bottiglia ha bevuto Samuele Dore?</p>
+    <p class="q">Quale sostanza ha ucciso Samuele Dore, e in quale momento l'ha assunta?</p>
     <div id="g0"></div>
     <div class="row"><button onclick="verifica(0)">Invia alla polizia</button><button class="ghost" onclick="aiuto(0)">Chiedi un suggerimento</button></div>
     <div class="esito" id="e0"></div>
@@ -64,7 +65,8 @@ audio,video{width:100%}
 <section class="tappa" id="t1">
   <div class="card">
     <h2>Seconda domanda</h2>
-    <p class="q">Chi voleva morto Nicola Avesani? Attenzione: a qualcuno non corrisponde nessun movente.</p>
+    <div class="media"><b>Interrogatorio di Gigi Tavella</b><audio controls src="audio/04-gigi.mp3"></audio></div>
+    <p class="q">Da quale bottiglia ha bevuto Samuele Dore?</p>
     <div id="g1"></div>
     <div class="row"><button onclick="verifica(1)">Invia alla polizia</button><button class="ghost" onclick="aiuto(1)">Chiedi un suggerimento</button></div>
     <div class="esito" id="e1"></div>
@@ -75,9 +77,8 @@ audio,video{width:100%}
 <section class="tappa" id="t2">
   <div class="card">
     <h2>Terza domanda</h2>
-    <div class="media"><b>Interrogatorio di Gigi Tavella</b><audio controls src="audio/04-gigi.mp3"></audio></div>
     <div class="media"><b>Telefonata anonima al commissariato</b><audio controls src="audio/02-anonima.mp3"></audio></div>
-    <p class="q">In quale mezz'ora e stata avvelenata la bottiglia, e quali tre persone potevano farlo?</p>
+    <p class="q">Chi voleva morto Nicola Avesani? Attenzione: a qualcuno non corrisponde nessun movente.</p>
     <div id="g2"></div>
     <div class="row"><button onclick="verifica(2)">Invia alla polizia</button><button class="ghost" onclick="aiuto(2)">Chiedi un suggerimento</button></div>
     <div class="esito" id="e2"></div>
@@ -88,6 +89,17 @@ audio,video{width:100%}
 <section class="tappa" id="t3">
   <div class="card">
     <h2>Quarta domanda</h2>
+    <p class="q">In quale mezz'ora e stata avvelenata la bottiglia, e quali tre persone potevano farlo?</p>
+    <div id="g3"></div>
+    <div class="row"><button onclick="verifica(3)">Invia alla polizia</button><button class="ghost" onclick="aiuto(3)">Chiedi un suggerimento</button></div>
+    <div class="esito" id="e3"></div>
+    <div class="aiuto" id="a3"></div>
+  </div>
+</section>
+
+<section class="tappa" id="t4">
+  <div class="card">
+    <h2>Quinta domanda</h2>
     <div class="media"><b>Deposizione di Vanessa Avesani</b><audio controls src="audio/03-vanessa.mp3"></audio></div>
     <p class="q">Qual e la combinazione della cassetta dei farmaci?</p>
     <div class="codice">
@@ -96,22 +108,22 @@ audio,video{width:100%}
       <input type="text" inputmode="numeric" maxlength="1" id="c2">
       <input type="text" inputmode="numeric" maxlength="1" id="c3">
     </div>
-    <div class="row"><button onclick="verifica(3)">Apri la cassetta</button><button class="ghost" onclick="aiuto(3)">Chiedi un suggerimento</button></div>
-    <div class="esito" id="e3"></div>
-    <div class="aiuto" id="a3"></div>
+    <div class="row"><button onclick="verifica(4)">Apri la cassetta</button><button class="ghost" onclick="aiuto(4)">Chiedi un suggerimento</button></div>
+    <div class="esito" id="e4"></div>
+    <div class="aiuto" id="a4"></div>
   </div>
 </section>
 
-<section class="tappa" id="t4">
+<section class="tappa" id="t5">
   <div class="card">
     <h2>Ultima domanda</h2>
     <div class="urgente">Sono le 19:40. La cena di premiazione comincia alle 21:00. Il commissario aspetta due risposte, non una.</div>
     <div class="media"><b>Undici secondi della seconda telecamera, ore 15:25</b><video controls src="video/v2-corridoio.mp4"></video></div>
     <p class="q">Chi e stato, e cosa sta per succedere stasera?</p>
-    <div id="g4"></div>
-    <div class="row"><button onclick="verifica(4)">Chiudo il caso</button><button class="ghost" onclick="aiuto(4)">Chiedi un suggerimento</button></div>
-    <div class="esito" id="e4"></div>
-    <div class="aiuto" id="a4"></div>
+    <div id="g5"></div>
+    <div class="row"><button onclick="verifica(5)">Chiudo il caso</button><button class="ghost" onclick="aiuto(5)">Chiedi un suggerimento</button></div>
+    <div class="esito" id="e5"></div>
+    <div class="aiuto" id="a5"></div>
     <div class="media" id="finaleOk" style="display:none"><b>Verbale del 30 dicembre</b><audio controls src="audio/05-finale.mp3"></audio></div>
     <div class="media" id="finaleKo" style="display:none"><b>Verbale del 31 dicembre</b><audio controls src="audio/05b-finale-mancato.mp3"></audio></div>
   </div>
@@ -122,73 +134,82 @@ audio,video{width:100%}
 
 <script>
 var PERSONE=["Emilia Rocchetti","Loredana Pessina","Corrado Avesani","Vanessa Avesani","Gigi Tavella","Mirko Benaglia","Samuele Dore","Petra Lindqvist","Fabio Quarenghi","Nadia Brugnoli"];
-var BOTTIGLIE=["la numero 9, quella di Samuele","la numero 14","la bottiglia senza numero, con le iniziali N.A.","la borraccia dell infermeria"];
-var K=177614;
-function H(s){var v=5381,i;for(i=0;i<s.length;i++){v=((v*33)^s.charCodeAt(i))>>>0}return v}
-var HSOL1={"560250073":923085560,"3914856776":3632621268,"2516920836":948073855,"2060605087":1073896047,"2873469634":2314451080,"1531538332":3634862200,"3134906527":598507229,"4203162545":1014166471,"2082367036":639995977,"2341243648":707255749};
-var HBOTT=719955347, HFASCIA=1088430210, HSENZA=[560250073,2060605087,3914856776], HNOME=560250073, HSTASERA=4092201378, HCOD=2085912229;
+var SOSTANZE=["un anabolizzante comprato fuori dalla federazione","digossina, un farmaco per il cuore","un integratore contaminato","un sonnifero sciolto nell acqua"];
+var MOMENTI=["a colazione, la mattina","a pranzo con la squadra","nello spogliatoio, prima della partita","al time out, pochi minuti prima di cadere"];
+var BOTTIGLIE=["la numero 9, quella di Samuele","la numero 14","la bottiglia senza numero, con le iniziali N.A.","la borraccia del fisioterapista"];
 var MOVENTI=["rischiava la galera per centoventimila euro","restava con i debiti del marito e senza niente","perdeva la panchina a fine stagione","era ricattata con una firma che poteva toglierle la professione","perdeva il lavoro a tre anni dalla pensione","era stato venduto a un altra squadra senza saperlo","aveva una promessa scritta che valeva solo da vivo","si vedeva sfumare l acquisto della societa","cercava da nove mesi la verita su suo figlio","nessun movente"];
 var FASCE=["tra le 14:00 e le 15:05","tra le 15:10 e le 15:40","tra le 15:40 e le 16:52","durante il time out"];
 var STASERA=["niente, il caso e chiuso","manca un secondo blister e il presidente brindera alla premiazione delle 21","la societa verra commissariata lunedi","il consiglio del 30 dicembre verra annullato"];
+function H(s){var v=5381,i;for(i=0;i<s.length;i++){v=((v*33)^s.charCodeAt(i))>>>0}return v}
+var HSOST=H(SOSTANZE[1]), HMOM=H(MOMENTI[3]), HBOTT=H(BOTTIGLIE[2]), HFASCIA=H(FASCE[1]), HSTASERA=H(STASERA[1]);
+var HNOME=H("Emilia Rocchetti"), HCOD=H("2714");
+var HSENZA=[H("Emilia Rocchetti"),H("Vanessa Avesani"),H("Loredana Pessina")];
+var HSOL=[H("Emilia Rocchetti|"+MOVENTI[0]),H("Loredana Pessina|"+MOVENTI[1]),H("Corrado Avesani|"+MOVENTI[2]),H("Vanessa Avesani|"+MOVENTI[3]),H("Gigi Tavella|"+MOVENTI[4]),H("Mirko Benaglia|"+MOVENTI[5]),H("Samuele Dore|"+MOVENTI[9]),H("Petra Lindqvist|"+MOVENTI[6]),H("Fabio Quarenghi|"+MOVENTI[7]),H("Nadia Brugnoli|"+MOVENTI[8])];
 var AIUTI=[
- ["Contate le bottiglie sullo schema. Sono tredici, e i giocatori sono dodici.","Cercate il numero di maglia di Samuele sul tabellino, poi cercate quella bottiglia nell inventario dello spogliatoio.","Sulla bottiglia che aveva in mano ci sono le impronte di un uomo che non e sceso in campo."],
- ["Nove documenti puntano a una persona sola. Uno parla del morto, non del bersaglio.","La lettera federale riguarda Samuele, e Samuele non voleva uccidere nessuno.","Due donne hanno a che fare con i soldi: una li ha presi alla societa, l altra li deve alla banca."],
- ["La bottiglia e sul carrello dalle 15:10, e prima di quell ora era in mano a una persona sola, in magazzino.","Sette persone su dieci sono riprese da qualcosa: una telecamera, un microfono, un badge. Cercate chi non compare.","Non cercate un nome solo. Il commissario vi ha chiesto quante persone potevano farlo."],
- ["Il biglietto dice ultima cifra di ognuno: non vi servono i numeri interi.","L anno di fondazione e stampato sulla locandina del torneo, sotto il nome del Memorial.","Il posto in panchina del presidente e segnato sullo schema del carrello, quello della prima busta."],
+ ["La sostanza ha un nome solo e sta nella prima riga del referto. Non e una sostanza da sportivi.","Guardate quanti minuti ha giocato prima di stare male, e chiedetevi se un veleno aspetta tre ore e poi colpisce al secondo set.","Nell elenco di quello che ha ingerito c e una sola riga che nessun testimone diretto conferma."],
+ ["Contate le bottiglie sullo schema: sono tredici, e i giocatori sono dodici.","Cercate il numero di maglia di Samuele, poi cercate quella bottiglia nell inventario dello spogliatoio.","Sulla bottiglia che aveva in mano ci sono le impronte di un uomo che non e mai sceso in campo."],
+ ["Nove documenti puntano a una persona sola. Uno parla del morto, non del bersaglio.","Il fascicolo antidoping riguarda Samuele, e Samuele non voleva uccidere nessuno.","Due donne hanno a che fare con i soldi: una li ha presi alla societa, l altra li deve alla banca."],
+ ["La bottiglia e sul carrello dalle 15:10, e prima di quell ora era in mano a una persona sola, in magazzino.","Sette persone su dieci sono riprese da qualcosa: una telecamera, un microfono, un badge.","Non cercate un nome solo: il commissario vi ha chiesto quante persone potevano farlo."],
+ ["Il biglietto dice ultima cifra di ognuno: non vi servono i numeri interi.","L anno di fondazione e stampato sulla locandina del torneo, sotto il nome del Memorial.","Il posto in panchina del presidente e segnato sullo schema del carrello, nella busta gialla."],
  ["Contate i blister con Vanessa. Uno e finito nella bottiglia. L altro dove e?","Nella cassetta c e il programma della serata con una riga segnata in giallo. Perche la scientifica lo ha messo tra le prove?","Delle tre donne senza alibi, una ha la chiave della sala dirigenti e indossa la giacca della societa, non il camice."]
 ];
-var BUSTE=["la busta GIALLA","la busta BIANCA","la busta GRIGIA","la CASSETTA DEI FARMACI",""];
-var contaAiuti=[0,0,0,0,0];
+var BUSTE=["la busta GIALLA","la busta BIANCA","la busta GRIGIA","la busta NERA","la CASSETTA DEI FARMACI",""];
+var contaAiuti=[0,0,0,0,0,0];
 var sbloccate=0;
 
 function sel(id,opz){var s='<select id="'+id+'"><option value="">...</option>';for(var i=0;i<opz.length;i++){s+='<option>'+opz[i]+'</option>'}return s+'</select>'}
 function riga(etichetta,id,opz){return '<div class="row"><label>'+etichetta+'</label>'+sel(id,opz)+'</div>'}
 
-document.getElementById('g0').innerHTML=riga('La bottiglia','s0_0',BOTTIGLIE);
-var h1='';for(var i=0;i<PERSONE.length;i++){h1+=riga(PERSONE[i],'s1_'+i,MOVENTI)}
-document.getElementById('g1').innerHTML=h1;
-var h2=riga('La mezz ora','s2_f',FASCE);
-for(var i=0;i<3;i++){h2+=riga('Persona senza alibi '+(i+1),'s2_'+i,PERSONE)}
+document.getElementById('g0').innerHTML=riga('La sostanza','s0_a',SOSTANZE)+riga('Il momento','s0_b',MOMENTI);
+document.getElementById('g1').innerHTML=riga('La bottiglia','s1_0',BOTTIGLIE);
+var h2='';for(var i=0;i<PERSONE.length;i++){h2+=riga(PERSONE[i],'s2_'+i,MOVENTI)}
 document.getElementById('g2').innerHTML=h2;
-document.getElementById('g4').innerHTML=riga('Il nome','s4_0',PERSONE)+riga('Cosa sta per succedere','s4_1',STASERA);
+var h3=riga('La mezz ora','s3_f',FASCE);
+for(var i=0;i<3;i++){h3+=riga('Persona senza alibi '+(i+1),'s3_'+i,PERSONE)}
+document.getElementById('g3').innerHTML=h3;
+document.getElementById('g5').innerHTML=riga('Il nome','s5_0',PERSONE)+riga('Cosa sta per succedere','s5_1',STASERA);
 
 function disegnaNav(){
- var nomi=["Prima","Seconda","Terza","Quarta","Finale"],h='';
- for(var i=0;i<5;i++){h+='<a href="#" class="'+(i>sbloccate?'bloccata':'')+'" onclick="vai('+i+');return false">'+nomi[i]+'</a>'}
+ var nomi=["Prima","Seconda","Terza","Quarta","Quinta","Finale"],h='';
+ for(var i=0;i<6;i++){h+='<a href="#" class="'+(i>sbloccate?'bloccata':'')+'" onclick="vai('+i+');return false">'+nomi[i]+'</a>'}
  document.getElementById('nav').innerHTML=h;
 }
-function vai(i){if(i>sbloccate)return;for(var k=0;k<5;k++){document.getElementById('t'+k).className='tappa'+(k===i?' on':'')}window.scrollTo(0,0)}
+function vai(i){if(i>sbloccate)return;for(var k=0;k<6;k++){document.getElementById('t'+k).className='tappa'+(k===i?' on':'')}window.scrollTo(0,0)}
 function aiuto(t){var n=contaAiuti[t];if(n>=AIUTI[t].length){n=AIUTI[t].length-1}var d=document.getElementById('a'+t);d.style.display='block';d.innerHTML='<b>Suggerimento '+(n+1)+' di 3.</b> '+AIUTI[t][n];contaAiuti[t]=n+1}
 
 function verifica(t){
- var giuste=0,totale=0,completo=true,v,i;
+ var giuste=0,totale=0,completo=true,v,i,nome;
  if(t===0){
-  totale=1;v=document.getElementById('s0_0').value;if(!v){completo=false}
-  giuste=(H(v)===HBOTT)?1:0;
+  totale=2;
+  v=document.getElementById('s0_a').value; if(!v){completo=false} if(H(v)===HSOST){giuste++}
+  v=document.getElementById('s0_b').value; if(!v){completo=false} if(H(v)===HMOM){giuste++}
  } else if(t===1){
-  totale=PERSONE.length;
-  for(i=0;i<PERSONE.length;i++){v=document.getElementById('s1_'+i).value;if(!v){completo=false}if(HSOL1[H(PERSONE[i])]===H(PERSONE[i]+"|"+v)){giuste++}}
+  totale=1;v=document.getElementById('s1_0').value;if(!v){completo=false}
+  giuste=(H(v)===HBOTT)?1:0;
  } else if(t===2){
+  totale=PERSONE.length;
+  for(i=0;i<PERSONE.length;i++){v=document.getElementById('s2_'+i).value;if(!v){completo=false}if(HSOL[i]===H(PERSONE[i]+"|"+v)){giuste++}}
+ } else if(t===3){
   totale=4;
-  v=document.getElementById('s2_f').value;if(!v){completo=false}
+  v=document.getElementById('s3_f').value;if(!v){completo=false}
   if(H(v)===HFASCIA){giuste++}
   var scelti=[];
-  for(i=0;i<3;i++){var x=document.getElementById('s2_'+i).value;if(!x){completo=false}scelti.push(x)}
+  for(i=0;i<3;i++){var x=document.getElementById('s3_'+i).value;if(!x){completo=false}scelti.push(x)}
   for(i=0;i<scelti.length;i++){if(HSENZA.indexOf(H(scelti[i]))>=0){giuste++}}
- } else if(t===3){
+ } else if(t===4){
   var cod='';for(i=0;i<4;i++){cod+=(document.getElementById('c'+i).value||'')}
   if(cod.length<4){completo=false}
   totale=1;giuste=(H(cod)===HCOD)?1:0;
  } else {
   totale=2;
-  var nome=document.getElementById('s4_0').value,cosa=document.getElementById('s4_1').value;
+  nome=document.getElementById('s5_0').value;var cosa=document.getElementById('s5_1').value;
   if(!nome||!cosa){completo=false}
   if(H(nome)===HNOME){giuste++}
   if(H(cosa)===HSTASERA){giuste++}
  }
  var e=document.getElementById('e'+t);e.style.display='block';
  if(!completo){e.className='esito no';e.innerHTML='Manca qualche risposta. Il commissario vuole il quadro completo.';return}
- if(t===4){
+ if(t===5){
   document.getElementById('finaleOk').style.display='none';
   document.getElementById('finaleKo').style.display='none';
   if(giuste===2){
@@ -211,8 +232,9 @@ function verifica(t){
   e.innerHTML+='<button class="apri" onclick="vai('+(t+1)+')">Vai alla domanda dopo</button>';
  } else {
   e.className='esito no';
-  if(t===0){e.innerHTML='No. Tornate allo schema del carrello e contate le bottiglie.'}
-  else if(t===3){e.innerHTML='La cassetta non si apre. Rileggete il biglietto del portafoglio: vi serve l ultima cifra di ogni numero.'}
+  if(t===0){e.innerHTML='Avete <b>'+giuste+' risposte giuste su 2</b>. Rileggete il referto e il tabellino.'}
+  else if(t===1){e.innerHTML='No. Tornate allo schema del carrello e contate le bottiglie.'}
+  else if(t===4){e.innerHTML='La cassetta non si apre. Rileggete il biglietto del portafoglio: vi serve l ultima cifra di ogni numero.'}
   else {e.innerHTML='Avete <b>'+giuste+' risposte giuste su '+totale+'</b>. Il commissario non vi dice quali. Provate ancora, o chiedete un suggerimento.'}
  }
 }
